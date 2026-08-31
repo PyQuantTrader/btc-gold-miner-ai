@@ -22,6 +22,17 @@ Make sure the following files are present:
 - `btc_forecast_quantile.csv`
 - Strategy images (`ml_btc_strategy_cumulative_return.png`, etc.)
 - Logo: `bia.png`
+- `audit_ml_return.py` (rebuilds the 204,869% figure from the trade log)
+
+## 🔎 About the 204,869% figure
+
+`model_forecast_returns.csv` stores `BTC_ML_Return = 204869`. That is **not a tradable 3-year return**.
+
+```bash
+python audit_ml_return.py
+```
+
+The saved BTC trade log compounds **same-day** close-to-close returns (166× / ~16,532%, 90% win rate). A close-based signal cannot earn that day's move. Filling the same 169 trades on the **next** session yields about **+5.6%**, versus **~+449%** for buy-and-hold Bitcoin over the same window. The Streamlit app now shows this reality check under the strategy charts.
 
 ## 🛠 Run Locally
 

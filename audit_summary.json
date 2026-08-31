@@ -1,0 +1,61 @@
+{
+  "advertised_btc_ml_pct": 204869.27250683567,
+  "advertised_xau_ml_pct": 36.81979755045359,
+  "target_constant_btc_pct": 204869.27250683567,
+  "target_constant_xau_pct": 36.81979755045359,
+  "matches_advertised_file": true,
+  "backtest_start": "2022-10-04",
+  "backtest_end": "2025-05-22",
+  "years": 2.6311,
+  "n_btc_trades": 169,
+  "n_longs": 118,
+  "n_shorts": 51,
+  "same_day_multiple": 166.3160371904691,
+  "same_day_return_pct": 16531.60371904691,
+  "same_day_cagr_pct": 598.4201223421558,
+  "same_day_winrate_pct": 90.53254437869822,
+  "same_day_max_drawdown_pct": -5.545063431036601,
+  "same_day_vs_move_agree_pct": 74.55621301775149,
+  "next_day_multiple": 1.055883949927544,
+  "next_day_return_pct": 5.5883949927544085,
+  "next_day_cagr_pct": 2.0882764734592385,
+  "next_day_winrate_pct": 46.15384615384615,
+  "buy_hold_btc_multiple": 5.4886922320550635,
+  "buy_hold_btc_return_pct": 448.86922320550633,
+  "buy_hold_btc_cagr_pct": 91.00821128313008,
+  "buy_hold_xau_return_pct": 90.87728241727686,
+  "gold_ml_multiple": 1.8123863128633149,
+  "gold_ml_return_pct": 81.23863128633148,
+  "gold_n_trades": 37,
+  "gold_wins": 37,
+  "gold_winrate_pct": 100.0,
+  "advertised_vs_trade_log_ratio": 12.392583078361312,
+  "verdict": "NOT TRADABLE. 204,869% is not the trade log (that is 16,532% / 166x), and the trade log itself uses same-day returns. Next-day execution of the same signals earns ~5.6% while buy-and-hold Bitcoin earned ~449%.",
+  "costs": [
+    {
+      "bps": 0,
+      "same_day_multiple": 166.3160371904691,
+      "next_day_multiple": 1.055883949927544
+    },
+    {
+      "bps": 5,
+      "same_day_multiple": 153.21622885813642,
+      "next_day_multiple": 0.9702916053398911
+    },
+    {
+      "bps": 10,
+      "same_day_multiple": 141.14259202752547,
+      "next_day_multiple": 0.8915998092949988
+    },
+    {
+      "bps": 20,
+      "same_day_multiple": 119.76025192848495,
+      "next_day_multiple": 0.752748849980152
+    },
+    {
+      "bps": 50,
+      "same_day_multiple": 73.09019055339724,
+      "next_day_multiple": 0.45252976639092163
+    }
+  ]
+}

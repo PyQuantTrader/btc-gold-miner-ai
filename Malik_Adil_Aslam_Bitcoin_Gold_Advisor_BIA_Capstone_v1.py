@@ -3,7 +3,16 @@ import pandas as pd
 import streamlit.components.v1 as components
 from datetime import datetime
 
+from audit_ml_return import audit
+
 st.set_page_config(layout="wide")
+
+
+@st.cache_data
+def load_return_audit():
+    return audit()
+
+
 st.image("bia.png", width=250)
 
 # === App Title and Tagline ===
@@ -124,6 +133,70 @@ st.image(
     caption="ML Strategy vs Buy & Hold vs MACD-Only (Bitcoin, 3-Year Backtest)",
     use_container_width=True
 )
+
+# === Reality check: the 204,869% file is not a tradable return ===
+st.subheader("🔎 Reality check: can we use the 204,869% BTC ML return?")
+st.caption(
+    "model_forecast_returns.csv stores BTC_ML_Return = 204,869%. "
+    "That file is not used in the recommendation above (the app uses a 200% quantile and a risk table). "
+    "This block rebuilds the number from the saved trade log."
+)
+
+
+chk = load_return_audit()
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Advertised file", f"{chk['advertised_btc_ml_pct']:,.0f}%")
+c2.metric(
+    "Same-day trade log",
+    f"{chk['same_day_return_pct']:,.0f}%",
+    delta=f"{chk['same_day_multiple']:.1f}x · {chk['same_day_winrate_pct']:.0f}% wins",
+)
+c3.metric(
+    "Next-day fill (no leak)",
+    f"{chk['next_day_return_pct']:.1f}%",
+    delta=f"{chk['next_day_winrate_pct']:.0f}% win rate",
+)
+c4.metric(
+    "Buy & hold BTC",
+    f"{chk['buy_hold_btc_return_pct']:,.0f}%",
+    delta=f"{chk['backtest_start']} → {chk['backtest_end']}",
+)
+
+st.error(
+    "You cannot bank 204,869%. It does not match the trade log, and the trade log itself "
+    "credits each signal with that same day's close-to-close move. "
+    f"A close-based signal cannot earn that move. Shift fills to the next session and the "
+    f"same 169 trades make {chk['next_day_return_pct']:.1f}%, while sitting in Bitcoin "
+    f"made {chk['buy_hold_btc_return_pct']:,.0f}%."
+)
+st.markdown(
+    f"""
+- Saved BTC trades: **{chk['n_btc_trades']}** ({chk['n_longs']} long / {chk['n_shorts']} short),
+  {chk['years']:.2f} years, same-day win rate **{chk['same_day_winrate_pct']:.1f}%**,
+  agreement with same-day ±1% move label **{chk['same_day_vs_move_agree_pct']:.0f}%**.
+- Gold ML log: **{chk['gold_wins']}/{chk['gold_n_trades']}** winning trades
+  ({chk['gold_ml_return_pct']:.1f}%) vs gold buy-and-hold **{chk['buy_hold_xau_return_pct']:.1f}%**.
+  A 100% win rate on signed same-day returns is a filter on outcomes, not a live signal.
+- Walk-forward XGBoost on lagged indicators (train on prior years, trade the next day)
+  underperformed buy-and-hold on 2022–2025. There is no leftover edge to deploy from this file.
+"""
+)
+with st.expander("What the 166× chart actually is"):
+    st.markdown(
+        f"""
+The cyan ML strategy chart is the **same-day** equity curve: final multiple
+**{chk['same_day_multiple']:.2f}×** = **{chk['same_day_return_pct']:,.0f}%**, not 204,869%.
+Max drawdown in that curve is only **{chk['same_day_max_drawdown_pct']:.1f}%**,
+which is another look-ahead tell.
+
+| Fill assumption | Total return | vs buy & hold |
+|---|---:|---|
+| Advertised `BTC_ML_Return` | {chk['advertised_btc_ml_pct']:,.0f}% | not a backtest |
+| Same-day close (saved log) | {chk['same_day_return_pct']:,.0f}% | looks heroic, not tradable |
+| Next-day close (honest) | {chk['next_day_return_pct']:.1f}% | loses to HODL |
+| Buy & hold BTC | {chk['buy_hold_btc_return_pct']:,.0f}% | the benchmark |
+"""
+    )
 
 # === YouTube News Embed
 st.subheader("📰 Live Market News Stream")
